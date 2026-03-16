@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Platform - Cloud & Tools Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #ffff00;
+            --neon-green: #00ff00;
+            --electric-blue: #0080ff;
+            --deep-purple: #6a0dad;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(20, 20, 35, 0.85);
+        }
+
+        body {
+            font-family: 'Fira Code', monospace;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a0a0f 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: float 20s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100vh) translateX(50px); }
+            50% { transform: translateY(-200vh) translateX(-50px); }
+            75% { transform: translateY(-300vh) translateX(30px); }
+        }
+
+        /* Grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            margin-bottom: 20px;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--neon-cyan);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Section Headers */
+        .section {
+            margin: 80px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--neon-magenta), transparent);
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px var(--neon-magenta); }
+            50% { box-shadow: 0 0 20px var(--neon-magenta); }
+        }
+
+        /* Cloud Providers Grid */
+        .cloud-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .cloud-card {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .cloud-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--card-color), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .cloud-card:hover::before {
+            opacity: 0.3;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .cloud-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--card-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px var(--card-color);
+        }
+
+        .cloud-card.aws { --card-color: #ff9900; }
+        .cloud-card.azure { --card-color: #0078d4; }
+        .cloud-card.gcp { --card-color: #4285f4; }
+        .cloud-card.oracle { --card-color: #f80000; }
+        .cloud-card.ibm { --card-color: #0062ff; }
+        .cloud-card.alibaba { --card-color: #ff6a00; }
+        .cloud-card.digitalocean { --card-color: #0080ff; }
+
+        .cloud-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            animation: float-icon 3s ease-in-out infinite;
+        }
+
+        @keyframes float-icon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cloud-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--card-color);
+            margin-bottom: 15px;
+        }
+
+        .cloud-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .cloud-services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .service-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            border: 1px solid var(--card-color);
+            color: var(--card-color);
+            transition: all 0.3s;
+        }
+
+        .service-tag:hover {
+            background: var(--card-color);
+            color: #000;
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .tool-category {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--category-color);
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 5px solid var(--category-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, var(--category-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tool-card:hover::after {
+            opacity: 0.1;
+        }
+
+        .tool-card:hover {
+            transform: scale(1.05);
+            border-color: var(--category-color);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--category-color);
+        }
+
+        .tool-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--category-color);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tool-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Category Colors */
+        .ci-cd { --category-color: #00ff00; }
+        .containerization { --category-color: #0080ff; }
+        .orchestration { --category-color: #326ce5; }
+        .monitoring { --category-color: #ff6b6b; }
+        .iac { --category-color: #844fba; }
+        .version-control { --category-color: #f05032; }
+        .config-mgmt { --category-color: #ee0000; }
+        .security { --category-color: #ffd700; }
+        .testing { --category-color: #00ced1; }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 100px;
+            border-top: 2px solid rgba(0, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-link {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: width 0.3s;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .footer-link:hover {
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cloud-grid,
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="particles"></div>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="subtitle">⚡ Next-Generation ⚡</div>
+            <h1>DevOps Platform</h1>
+            <p class="tagline">
+                Unifying Cloud Infrastructure & DevOps Tools in One Powerful Ecosystem
+            </p>
+        </header>
+
+        <!-- Cloud Providers Section -->
+        <section class="section fade-in-section">
+            <h2 class="section-title">☁️ Cloud Providers</h2>
+            <div class="cloud-grid">
+                <div class="cloud-card aws">
+                    <span class="cloud-icon">🔶</span>
+                    <h3 class="cloud-name">Amazon Web Services</h3>
+                    <p class="cloud-desc">Industry-leading cloud platform with 200+ services and global infrastructure</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">EC2</span>
+                        <span class="service-tag">S3</span>
+                        <span class="service-tag">Lambda</span>
+                        <span class="service-tag">EKS</span>
+                        <span class="service-tag">RDS</span>
+                        <span class="service-tag">CloudFormation</span>
+                    </div>
+                </div>
+
+                <div class="cloud-card azure">
+                    <span class="cloud-icon">🔷</span>
+                    <h3 class="cloud-name">Microsoft Azure</h3>
+                    <p class="cloud-desc">Enterprise cloud with seamless Microsoft integration and hybrid capabilities</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">VMs</span>
+                        <span class="service-tag">AKS</span>
+                        <span class="service-tag">Azure Functions</span>
+                        <span class="service-tag">DevOps</span>
+                        <span class="service-tag">Cosmos DB</span>
+                        <span class="service-tag">ARM</span>
+                    </div>
+                </div>
+
+                <div class="cloud-card gcp">
+                    <span class="cloud-icon">🔺</span>
+                    <h3 class="cloud-name">Google Cloud Platform</h3>
+                    <p class="cloud-desc">Innovative cloud infrastructure with AI/ML excellence and Kubernetes heritage</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">Compute Engine</span>
+                        <span class="service-tag">GKE</span>
+                        <span class="service-tag">Cloud Functions</span>
+                        <span class="service-tag">BigQuery</span>
+                        <span class="service-tag">Cloud Build</span>
+                    </div>
+                </div>
+
+                <div class="cloud-card oracle">
+                    <span class="cloud-icon">🔴</span>
+                    <h3 class="cloud-name">Oracle Cloud</h3>
+                    <p class="cloud-desc">Enterprise-grade infrastructure with autonomous database capabilities</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">OCI</span>
+                        <span class="service-tag">Autonomous DB</span>
+                        <span class="service-tag">Container Engine</span>
+                        <span class="service-tag">Functions</span>
+                    </div>
+                </div>
+
+                <div class="cloud-card ibm">
+                    <span class="cloud-icon">🔵</span>
+                    <h3 class="cloud-name">IBM Cloud</h3>
+                    <p class="cloud-desc">Hybrid cloud platform with AI-powered services and enterprise security</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">Virtual Servers</span>
+                        <span class="service-tag">Kubernetes</span>
+                        <span class="service-tag">Watson</span>
+                        <span class="service-tag">Cloud Foundry</span>
+                    </div>
+                </div>
+
+                <div class="cloud-card alibaba">
+                    <span class="cloud-icon">🟠</span>
+                    <h3 class="cloud-name">Alibaba Cloud</h3>
+                    <p class="cloud-desc">Leading cloud provider in Asia with extensive global reach</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">ECS</span>
+                        <span class="service-tag">ACK</span>
+                        <span class="service-tag">OSS</span>
+                        <span class="service-tag">Function Compute</span>
+                    </div>
+                </div>
+
+                <div class="cloud-card digitalocean">
+                    <span class="cloud-icon">💧</span>
+                    <h3 class="cloud-name">DigitalOcean</h3>
+                    <p class="cloud-desc">Developer-friendly cloud with simplified infrastructure management</p>
+                    <div class="cloud-services">
+                        <span class="service-tag">Droplets</span>
+                        <span class="service-tag">Kubernetes</span>
+                        <span class="service-tag">Spaces</span>
+                        <span class="service-tag">App Platform</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DevOps Tools Section -->
+        <section class="section fade-in-section">
+            <h2 class="section-title">🛠️ DevOps Tools Ecosystem</h2>
+
+            <!-- CI/CD Tools -->
+            <div class="tool-category ci-cd">
+                <h3 class="category-title">CI/CD & Automation</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Jenkins</h4>
+                        <p class="tool-desc">Open-source automation server for building, testing, and deploying</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">GitLab CI/CD</h4>
+                        <p class="tool-desc">Integrated CI/CD with Git repository management</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">GitHub Actions</h4>
+                        <p class="tool-desc">Native GitHub automation and workflow engine</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">CircleCI</h4>
+                        <p class="tool-desc">Cloud-native continuous integration and delivery</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Travis CI</h4>
+                        <p class="tool-desc">Distributed CI service for testing and deployment</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Bamboo</h4>
+                        <p class="tool-desc">Atlassian's CI/CD server for automated builds</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">TeamCity</h4>
+                        <p class="tool-desc">JetBrains CI/CD with powerful build management</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Spinnaker</h4>
+                        <p class="tool-desc">Multi-cloud continuous delivery platform</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Containerization -->
+            <div class="tool-category containerization">
+                <h3 class="category-title">Containerization</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Docker</h4>
+                        <p class="tool-desc">Leading platform for building and running containers</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Podman</h4>
+                        <p class="tool-desc">Daemonless container engine for OCI containers</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">containerd</h4>
+                        <p class="tool-desc">Industry-standard container runtime</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">CRI-O</h4>
+                        <p class="tool-desc">Lightweight container runtime for Kubernetes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orchestration -->
+            <div class="tool-category orchestration">
+                <h3 class="category-title">Orchestration</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Kubernetes</h4>
+                        <p class="tool-desc">Industry-standard container orchestration platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Docker Swarm</h4>
+                        <p class="tool-desc">Native Docker clustering and orchestration</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Nomad</h4>
+                        <p class="tool-desc">HashiCorp's flexible workload orchestrator</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Rancher</h4>
+                        <p class="tool-desc">Complete Kubernetes management platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">OpenShift</h4>
+                        <p class="tool-desc">Red Hat's enterprise Kubernetes platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Helm</h4>
+                        <p class="tool-desc">Package manager for Kubernetes applications</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitoring & Logging -->
+            <div class="tool-category monitoring">
+                <h3 class="category-title">Monitoring & Observability</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Prometheus</h4>
+                        <p class="tool-desc">Open-source monitoring and alerting toolkit</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Grafana</h4>
+                        <p class="tool-desc">Analytics and visualization platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">ELK Stack</h4>
+                        <p class="tool-desc">Elasticsearch, Logstash, Kibana for log management</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Datadog</h4>
+                        <p class="tool-desc">Cloud monitoring and security platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">New Relic</h4>
+                        <p class="tool-desc">Full-stack observability platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Nagios</h4>
+                        <p class="tool-desc">Infrastructure monitoring and alerting</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Splunk</h4>
+                        <p class="tool-desc">Data platform for security and observability</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Jaeger</h4>
+                        <p class="tool-desc">Distributed tracing system</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infrastructure as Code -->
+            <div class="tool-category iac">
+                <h3 class="category-title">Infrastructure as Code</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Terraform</h4>
+                        <p class="tool-desc">Multi-cloud infrastructure provisioning tool</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Pulumi</h4>
+                        <p class="tool-desc">Modern IaC using general-purpose languages</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">CloudFormation</h4>
+                        <p class="tool-desc">AWS native infrastructure as code service</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">ARM Templates</h4>
+                        <p class="tool-desc">Azure Resource Manager templates</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">CDK</h4>
+                        <p class="tool-desc">Cloud Development Kit for IaC</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Version Control -->
+            <div class="tool-category version-control">
+                <h3 class="category-title">Version Control</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Git</h4>
+                        <p class="tool-desc">Distributed version control system</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">GitHub</h4>
+                        <p class="tool-desc">Cloud-based Git repository hosting</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">GitLab</h4>
+                        <p class="tool-desc">Complete DevOps platform with Git</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Bitbucket</h4>
+                        <p class="tool-desc">Atlassian's Git repository management</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Management -->
+            <div class="tool-category config-mgmt">
+                <h3 class="category-title">Configuration Management</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Ansible</h4>
+                        <p class="tool-desc">Agentless automation and configuration</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Chef</h4>
+                        <p class="tool-desc">Infrastructure automation framework</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Puppet</h4>
+                        <p class="tool-desc">Automated infrastructure configuration</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">SaltStack</h4>
+                        <p class="tool-desc">Event-driven automation and orchestration</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="tool-category security">
+                <h3 class="category-title">Security & Secrets Management</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Vault</h4>
+                        <p class="tool-desc">HashiCorp's secrets management platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">SonarQube</h4>
+                        <p class="tool-desc">Code quality and security analysis</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Aqua Security</h4>
+                        <p class="tool-desc">Container and cloud native security</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Snyk</h4>
+                        <p class="tool-desc">Developer security platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Trivy</h4>
+                        <p class="tool-desc">Vulnerability scanner for containers</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing -->
+            <div class="tool-category testing">
+                <h3 class="category-title">Testing & Quality</h3>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4 class="tool-name">Selenium</h4>
+                        <p class="tool-desc">Browser automation for testing</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">JUnit</h4>
+                        <p class="tool-desc">Java unit testing framework</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Jest</h4>
+                        <p class="tool-desc">JavaScript testing framework</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">Postman</h4>
+                        <p class="tool-desc">API development and testing platform</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4 class="tool-name">JMeter</h4>
+                        <p class="tool-desc">Load testing and performance measurement</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="footer-text">🚀 Building the Future of DevOps - One Pipeline at a Time 🚀</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">API Reference</a>
+                <a href="#" class="footer-link">Community</a>
+                <a href="#" class="footer-link">Support</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add stagger animation to cards
+        document.querySelectorAll('.cloud-card, .tool-card').forEach((card, index) => {
+            card.style.animationDelay = (index * 0.1) + 's';
+            card.style.animation = 'fadeIn 0.6s ease-out forwards';
+            card.style.opacity = '0';
+        });
+    </script>
+</body>
+</html>
